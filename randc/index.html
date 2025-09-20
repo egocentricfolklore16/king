@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=DM+Serif+Text:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <title>Alpha Hero Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="hero.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="stats.js" defer></script>
+    <style>
+        body{
+            font-family: "DM Serif";
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        #stats-section{
+            background: url(images/background.jpg);
+                }
+
+                .cards{
+                    background: url(images/background.jpg);
+                    
+                }
+
+
+                /* ------------ Footer ------------ */
+.footer {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding-top: var(--spacing-lg);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer-logo h2 {
+    color: var(--text-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-links h4,
+.footer-social h4 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--accent-color);
+}
+
+.footer-links ul li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-links ul li a {
+    color: var(--text-light);
+    opacity: 0.8;
+    transition: 0.5s ease-in-out;
+}
+
+.footer-links ul li a:hover {
+    color: rgb(228, 138, 34);
+    opacity: 1;
+}
+
+.social-icons {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgb(228, 138, 34);
+    color: var(--text-light);
+    transition: 0.5s ease-in-out;
+}
+
+.social-icons a:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+}
+
+.footer-bottom {
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+.footer-bottom a {
+    color: var(--text-light);
+}
+
+.footer-bottom a:hover {
+    color: var(--accent-color);
+}
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .animate-fade-in-delay {
+            animation: fadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
+        }
+
+        .animate-fade-out {
+            animation: fadeOut 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInFromRight 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInFromLeft 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* Smooth background transitions */
+        .hero-bg-image {
+            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity;
+        }
+
+        /* Content container transitions */
+        .hero-content-container {
+            transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+        }
+
+        .stat-0{
+            animation: bounce 2s ease infinite;
+        }
+        
+        .stat-1{
+            animation: bounce 2s ease infinite 0.5s;
+        }
+        
+        .stat-2{
+            animation: bounce 2s ease infinite 1s;
+        }
+        
+        .stat-3{
+            animation: bounce 2s ease infinite 1.5s;
+        }
+
+        @keyframes bounce{
+            25%{
+                transform: translateY(-10px);
+            }
+             50%{
+                transform: translateY(0px);
+            }
+             75%{
+                transform: translateY(-10px);
+            }
+             100%{
+                transform: translateY(0px);
+            }
+        }
+
+        /* Preload images */
+        .preload-image {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="w-full bg-white border-b-2 border-orange-400 z-[1000] fixed">
+        <div class="flex justify-between items-center px-4 sm:px-6 lg:px-8 py-2">
+            <!-- Logo -->
+            <div class="cursor-pointer hover:scale-110 transition duration-500 ease-in-out flex-shrink-0">
+                <img class="h-10 sm:h-12 w-auto" src="./images/logo2.png" alt="Company Logo">
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center justify-center flex-1 mx-8">
+                <div class="flex items-center space-x-6 xl:space-x-8" id="nav-links">
+                    <!-- Navigation links will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Mobile/Tablet Hamburger Menu Button -->
+            <button id="nav-toggle" class="lg:hidden p-2 text-slate-700 hover:text-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-inset z-[999] rounded-md" aria-expanded="false" aria-label="Toggle navigation menu">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div id="sidebar" class="hidden fixed top-0 right-0 h-full w-80 text-black max-w-[85vw] bg-white shadow-2xl z-1000 lg:hidden flex flex-col">
+        <!-- Sidebar content will be added here -->
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero-section" class="relative h-[80vh] overflow-hidden px-10 lg:z-[100] lg:pl-20">
+        <!-- Background Image and Overlay -->
+        <div class="absolute inset-0 z-[-1]" id="hero-background">
+            <!-- Images will be dynamically added here -->
+        </div>
+
+        <!-- Content -->
+        <div class="relative container mx-auto px-4 h-full flex items-center">
+            <div class="max-w-3xl transition duration-500 ease-in-out" id="hero-content">
+                <!-- Title and content will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <div id="navigation-arrows">
+            <!-- Navigation arrows will be dynamically added here -->
+        </div>
+
+        <!-- Dots Indicator -->
+        <div id="dots-indicator">
+            <!-- Dots will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+     <div class=" z-[-10] bg-orange-400 rotate-[55deg] lg:mt-[-570px] lg:h-[800px] lg:w-[800px] lg:ml-[-350px]"></div>
+    <section id="stats-section" class="relative py-16 bg-gray-50 z-[-1000] mt-[-250px] pt-[150px]">
+        
+        <div class="bg-orange-400 lg:h-200 w-200 lg:-ml-100 -mt-[700px] absolute lg:rotate-50 z-[-1]"></div>
+        <div id="stats-container" class="container mx-auto">
+            <!-- Stats content will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Card Section -->
+    <section class="cards w-full mx-auto px-4 ">
+        <h3 class="text-3xl text-slate-700 font-bold mb-2 flex justify-center">Our Businesses</h3>
+        <p class="text-gray-700 mb-4 flex justify-center ">Explore our range of Businesses are designed to meet your needs.</p>
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-[70px] mx-auto">
+            <div class="bg-white shadow-lg rounded-lg  border-2 border-orange-400 w-[370px] mx-auto">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover mb-4 rounded-t-lg" src="./images/ESTATE.jpg" alt="Overview Image">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <a href=""><button class="text-white text-lg font-bold bg-orange-400 px-3 py-2 rounded">Learn More</button></a>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <h3 class="font-bold pb-4">Real Estate Development</h3>
+                </div>
+            </div>
+            <div class="bg-white shadow-lg rounded-lg  border-2 border-orange-400 w-[370px] mx-auto">
+                <div class="relative">
+                <img class="w-full h-48 object-cover mb-4 rounded-t-lg" src="./images/FINANCE.jpg" alt="Overview Image">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <a href=""><button class="text-white text-lg font-bold bg-orange-400 px-3 py-2 rounded">Learn More</button></a>
+                    </div>
+                    </div>
+                <div class="flex justify-center">
+                    <h3 class="font-bold pb-4">Financial Services – Multipurpose Cooperative</h3>
+                </div>
+            </div>
+            <div class="bg-white shadow-lg rounded-lg  border-2 border-orange-400 w-[370px] mx-auto">
+                <div class="relative">
+                <img class="w-full h-48 object-cover mb-4 rounded-t-lg" src="./images/EDU.jpg" alt="Overview Image">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                         <a href=""><button class="text-white text-lg font-bold bg-orange-400 px-3 py-2 rounded">Learn More</button></a>
+                    </div>
+                    </div>
+                <div class="flex justify-center">
+                    <h3 class="font-bold pb-4">Fashion Academy</h3>
+                </div>
+            </div>
+            <div class="bg-white shadow-lg rounded-lg  border-2 border-orange-400 w-[370px] mx-auto">
+                <div class="relative">
+                <img class="w-full h-48 object-cover mb-4 rounded-t-lg" src="./images/image2.jpg" alt="Overview Image">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                         <a href=""><button class="text-white text-lg font-bold bg-orange-400 px-3 py-2 rounded">Learn More</button></a>
+                    </div>
+                    </div>
+                <div class="flex justify-center">
+                    <h3 class="font-bold pb-4">Agriculture</h3>
+                </div>
+            </div>
+            <div class="bg-white shadow-lg rounded-lg  border-2 border-orange-400 w-[370px] mx-auto">
+                <div class="relative">
+                <img class="w-full h-48 object-cover mb-4 rounded-t-lg" src="./images/LOGI.png" alt="Overview Image">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                         <a href=""><button class="text-white text-lg font-bold bg-orange-400 px-3 py-2 rounded">Learn More</button></a>
+                    </div>
+                    </div>
+                <div class="flex justify-center">
+                    <h3 class="font-bold pb-4">Haulage & Logistics</h3>
+                </div>
+            </div>
+            <div class="bg-white shadow-lg rounded-lg  border-2 border-orange-400 w-[370px] mx-auto">
+                <div class="relative">
+                <img class="w-full h-48 object-cover mb-4 rounded-t-lg" src="./images/Image_fx (1).jpg" alt="Overview Image">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                         <a href=""><button class="text-white text-lg font-bold bg-orange-400 px-3 py-2 rounded">Learn More</button></a>
+                    </div>
+                    </div>
+                <div class="flex justify-center">
+                    <h3 class="font-bold pb-4">R & C Mega Global Foundation</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[url('images/img2.jpg')] bg-center h-[350px] mt-[100px] content-center border-t-2 border-orange-400">
+        <div class="text-slate-700 w-fit lg:ml-[50px]">
+            <h1 class="text-4xl font-bold">Invest in the Future of <span class="text-green-700">Agriculture</span></h1><br><br>
+            <p class="text-[12px] lg:w-[50em] lg:text-[15px]">Join us in cultivating a sustainable future where innovation
+                 meets tradition. By supporting modern agriculture, you’re not only investing
+                 in fertile soil and stronger harvests, but also empowering communities and 
+                 securing food for generations to come. Together, let’s grow beyond limits 
+                 and shape a greener tomorrow.</p><br><br><br>
+        <div class="w-full flex gap-10 items-end">
+            <a href="#"><button class="border-2 border-white w-[7em] h-[2.5em] hover:bg-white hover:text-black transition duration-500 ease-in-out">Learn More</button></a>
+            <a href="#"><button class="border-2 border-orange-400 text-orange-400 w-[7em] h-[2.5em] hover:bg-orange-400 hover:text-white transition duration-500 ease-in-out">Invest</button></a>
+        </div>
+        </div>
+    </section>
+
+    <!-- Rest of your page content can go here -->
+    <!-- <div class="container mx-auto px-4 py-12">
+    </div> -->
+    <!-- Footer Section -->
+    <footer class="footer bg-slate-700 py-20 text-white border-t-2 border-t-orange-400 lg:flex justify-center">
+        <div class="container">
+            <div class="footer-content px-5">
+                <div class="footer-logo mb-[20px] lg:flex lg:justify-center">
+                    <div>
+                    <h2 class="lg:flex-col lg:justify-center font-bold">R and C Mega Global Resources Ltd</h2><br>
+                    <p>R and C Mega Global Resources Ltd. is a diversified African conglomerate driving growth through real estate, finance, agriculture, logistics, education, and community empowerment.</p>
+                    </div>
+                </div>
+                <div class="footer-links mb-[20px] lg:flex lg:justify-center">
+                    <div>
+                    <h4 class="font-bold">Quick Links</h4><br>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#reservation">Reservations</a></li>
+                    </ul>
+                    </div>
+                </div>
+                <div class="footer-social lg:flex lg:justify-center">
+                    <div>
+                    <h4 class="font-bold">Connect With Us</h4><br>
+                    <div class="social-icons gap-5">
+                        <a href="#" aria-label="Facebook"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><title></title><path d="M23.9981 11.9991C23.9981 5.37216 18.626 0 11.9991 0C5.37216 0 0 5.37216 0 11.9991C0 17.9882 4.38789 22.9522 10.1242 23.8524V15.4676H7.07758V11.9991H10.1242V9.35553C10.1242 6.34826 11.9156 4.68714 14.6564 4.68714C15.9692 4.68714 17.3424 4.92149 17.3424 4.92149V7.87439H15.8294C14.3388 7.87439 13.8739 8.79933 13.8739 9.74824V11.9991H17.2018L16.6698 15.4676H13.8739V23.8524C19.6103 22.9522 23.9981 17.9882 23.9981 11.9991Z"></path></svg></a>
+                        <a href="#" aria-label="Instagram"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M512 306.9c-113.5 0-205.1 91.6-205.1 205.1S398.5 717.1 512 717.1 717.1 625.5 717.1 512 625.5 306.9 512 306.9zm0 338.4c-73.4 0-133.3-59.9-133.3-133.3S438.6 378.7 512 378.7 645.3 438.6 645.3 512 585.4 645.3 512 645.3zm213.5-394.6c-26.5 0-47.9 21.4-47.9 47.9s21.4 47.9 47.9 47.9 47.9-21.3 47.9-47.9a47.84 47.84 0 0 0-47.9-47.9zM911.8 512c0-55.2.5-109.9-2.6-165-3.1-64-17.7-120.8-64.5-167.6-46.9-46.9-103.6-61.4-167.6-64.5-55.2-3.1-109.9-2.6-165-2.6-55.2 0-109.9-.5-165 2.6-64 3.1-120.8 17.7-167.6 64.5C132.6 226.3 118.1 283 115 347c-3.1 55.2-2.6 109.9-2.6 165s-.5 109.9 2.6 165c3.1 64 17.7 120.8 64.5 167.6 46.9 46.9 103.6 61.4 167.6 64.5 55.2 3.1 109.9 2.6 165 2.6 55.2 0 109.9.5 165-2.6 64-3.1 120.8-17.7 167.6-64.5 46.9-46.9 61.4-103.6 64.5-167.6 3.2-55.1 2.6-109.8 2.6-165zm-88 235.8c-7.3 18.2-16.1 31.8-30.2 45.8-14.1 14.1-27.6 22.9-45.8 30.2C695.2 844.7 570.3 840 512 840c-58.3 0-183.3 4.7-235.9-16.1-18.2-7.3-31.8-16.1-45.8-30.2-14.1-14.1-22.9-27.6-30.2-45.8C179.3 695.2 184 570.3 184 512c0-58.3-4.7-183.3 16.1-235.9 7.3-18.2 16.1-31.8 30.2-45.8s27.6-22.9 45.8-30.2C328.7 179.3 453.7 184 512 184s183.3-4.7 235.9 16.1c18.2 7.3 31.8 16.1 45.8 30.2 14.1 14.1 22.9 27.6 30.2 45.8C844.7 328.7 840 453.7 840 512c0 58.3 4.7 183.2-16.2 235.8z"></path></svg></a>
+                        <a href="#" aria-label="Twitter"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><title></title><path d="M23.954 4.569c-.885.389-1.83.654-2.825.775 1.014-.611 1.794-1.574 2.163-2.723-.951.555-2.005.959-3.127 1.184-.896-.959-2.173-1.559-3.591-1.559-2.717 0-4.92 2.203-4.92 4.917 0 .39.045.765.127 1.124C7.691 8.094 4.066 6.13 1.64 3.161c-.427.722-.666 1.561-.666 2.475 0 1.71.87 3.213 2.188 4.096-.807-.026-1.566-.248-2.228-.616v.061c0 2.385 1.693 4.374 3.946 4.827-.413.111-.849.171-1.296.171-.314 0-.615-.03-.916-.086.631 1.953 2.445 3.377 4.604 3.417-1.68 1.319-3.809 2.105-6.102 2.105-.39 0-.779-.023-1.17-.067 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63.961-.689 1.8-1.56 2.46-2.548l-.047-.02z"></path></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg></a>
+                    </div>
+                    </div>
+                </div>
+            </div><br>
+            <div class="footer-bottom pt-10">
+                <p>&copy; 2025 R and C Mega Global Resources Ltd. All rights reserved.</p>
+                <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+    </div>
+</body>
+</html>
